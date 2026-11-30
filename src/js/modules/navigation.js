@@ -65,6 +65,7 @@ export function initNavbar() {
   const hamburger = document.getElementById("hamburger");
   const navLinks = document.getElementById("navLinks");
   const backdrop = document.getElementById("navBackdrop");
+  const navCloseBtn = document.getElementById("navCloseBtn");
   const allNavLinks = document.querySelectorAll(".nav-link");
 
   if (!navbar) return;
@@ -72,9 +73,14 @@ export function initNavbar() {
   // ── Reusable close helper ──────────────────────────────────────
   function closeMenu() {
     navLinks.classList.remove("open");
+    document.body.style.overflow = "";
     if (backdrop) {
       backdrop.classList.remove("active");
-      backdrop.style.display = "none";
+      setTimeout(() => {
+        if (!navLinks.classList.contains("open")) {
+          backdrop.style.display = "none";
+        }
+      }, 320);
     }
     hamburger?.setAttribute("aria-expanded", "false");
     hamburger?.querySelectorAll("span").forEach((s) => {
@@ -109,6 +115,7 @@ export function initNavbar() {
   // Hamburger menu toggle
   hamburger?.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
+    document.body.style.overflow = isOpen ? "hidden" : "";
     hamburger.setAttribute("aria-expanded", String(isOpen));
     hamburger.querySelectorAll("span").forEach((s, i) => {
       s.style.transform = isOpen
@@ -121,16 +128,20 @@ export function initNavbar() {
     if (backdrop) {
       if (isOpen) {
         backdrop.style.display = "block";
-        // Allow display:block to paint before triggering opacity transition
         requestAnimationFrame(() => backdrop.classList.add("active"));
       } else {
         backdrop.classList.remove("active");
-        backdrop.addEventListener("transitionend", () => {
-          backdrop.style.display = "none";
-        }, { once: true });
+        setTimeout(() => {
+          if (!navLinks.classList.contains("open")) {
+            backdrop.style.display = "none";
+          }
+        }, 320);
       }
     }
   });
+
+  // Close mobile drawer via top-right close (X) button
+  navCloseBtn?.addEventListener("click", closeMenu);
 
   // Close mobile drawer on link click
   allNavLinks.forEach((link) => {

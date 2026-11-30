@@ -6,6 +6,7 @@
 export function initThemeToggle() {
   const btn = document.getElementById("themeToggle");
   const icon = document.getElementById("themeIcon");
+  const label = document.getElementById("themeLabel");
   const html = document.documentElement;
 
   // Always start in light mode by default
@@ -23,6 +24,9 @@ export function initThemeToggle() {
   function updateThemeIcon(theme) {
     if (!icon) return;
     icon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
+    if (label) {
+      label.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+    }
     btn?.setAttribute("title", theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode");
   }
 }

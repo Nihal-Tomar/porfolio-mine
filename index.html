@@ -151,16 +151,31 @@
         <span class="logo-bracket">&lt;</span>NT<span class="logo-bracket">/&gt;</span>
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#services" class="nav-link">Services</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li class="nav-drawer-header">
+          <span class="nav-drawer-title">Navigation</span>
+          <button class="nav-drawer-close" id="navCloseBtn" aria-label="Close menu">
+            <i class="fas fa-xmark"></i>
+          </button>
+        </li>
+        <li><a href="#about" class="nav-link"><i class="fas fa-user nav-link-icon" aria-hidden="true"></i><span>About</span></a></li>
+        <li><a href="#skills" class="nav-link"><i class="fas fa-code nav-link-icon" aria-hidden="true"></i><span>Skills</span></a></li>
+        <li><a href="#projects" class="nav-link"><i class="fas fa-folder-open nav-link-icon" aria-hidden="true"></i><span>Projects</span></a></li>
+        <li><a href="#experience" class="nav-link"><i class="fas fa-briefcase nav-link-icon" aria-hidden="true"></i><span>Experience</span></a></li>
+        <li><a href="#services" class="nav-link"><i class="fas fa-layer-group nav-link-icon" aria-hidden="true"></i><span>Services</span></a></li>
+        <li><a href="#contact" class="nav-link"><i class="fas fa-envelope nav-link-icon" aria-hidden="true"></i><span>Contact</span></a></li>
         <li class="nav-theme-li">
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
             <i class="fas fa-moon" id="themeIcon"></i>
+            <span class="theme-toggle-label" id="themeLabel">Dark Mode</span>
           </button>
+          <div class="nav-drawer-socials">
+            <a href="https://github.com/Nihal-Tomar" target="_blank" class="nav-drawer-social" aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/nihal-singh-tomar-5385462ba" target="_blank" class="nav-drawer-social" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
         </li>
       </ul>
       <div class="nav-actions">
@@ -178,7 +193,7 @@
       <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
         <p class="hero-greeting">HELLO, WORLD! 👋</p>
         <h1 class="hero-name">
-          I’m Nihal <span class="italic-emphasis">Singh</span><br />Tomar
+          I’m Nihal<br class="hero-name-br-mobile" /> <span class="italic-emphasis">Singh</span><br class="hero-name-br-desktop" /> <span class="hero-name-tomar">Tomar</span>
         </h1>
         <div class="hero-typed-wrapper">
           <span class="typed-prefix">I am a </span>
