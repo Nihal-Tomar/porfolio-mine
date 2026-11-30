@@ -1013,6 +1013,10 @@
     font-size: 1.85rem;
   }
 
+  .about-grid {
+    gap: 28px;
+  }
+
   .about-stats {
     gap: 8px;
   }

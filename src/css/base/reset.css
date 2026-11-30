@@ -102,5 +102,19 @@ section[id],
   .section {
     padding: var(--section-pad-mobile);
   }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
 }
 

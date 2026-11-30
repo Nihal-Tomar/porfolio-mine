@@ -198,3 +198,45 @@
   font-weight: 700;
 }
 
+/* ── Mobile padding fixes ───────────────────────────────────────── */
+@media (max-width: 600px) {
+  .experience {
+    padding: 60px 0 68px 0;
+  }
+
+  .timeline {
+    padding-left: 28px;
+  }
+
+  .timeline-dot {
+    left: -28px;
+  }
+
+  .timeline-card {
+    padding: 20px 18px;
+  }
+
+  .timeline-tabs {
+    gap: 8px;
+  }
+
+  .timeline-tab {
+    padding: 10px 18px;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-card {
+    padding: 16px 14px;
+  }
+
+  .timeline {
+    padding-left: 24px;
+  }
+
+  .timeline-dot {
+    left: -24px;
+  }
+}
+

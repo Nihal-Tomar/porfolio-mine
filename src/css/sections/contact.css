@@ -271,3 +271,14 @@
   display: none !important;
 }
 
+/* ── Mobile padding fixes ───────────────────────────────────────── */
+@media (max-width: 600px) {
+  .contact {
+    padding: 60px 0 72px 0;
+  }
+
+  .contact-form {
+    padding: 24px 18px;
+  }
+}
+

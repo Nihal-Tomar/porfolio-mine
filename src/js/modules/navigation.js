@@ -64,9 +64,24 @@ export function initNavbar() {
   const navbar = document.getElementById("navbar");
   const hamburger = document.getElementById("hamburger");
   const navLinks = document.getElementById("navLinks");
+  const backdrop = document.getElementById("navBackdrop");
   const allNavLinks = document.querySelectorAll(".nav-link");
 
   if (!navbar) return;
+
+  // ── Reusable close helper ──────────────────────────────────────
+  function closeMenu() {
+    navLinks.classList.remove("open");
+    if (backdrop) {
+      backdrop.classList.remove("active");
+      backdrop.style.display = "none";
+    }
+    hamburger?.setAttribute("aria-expanded", "false");
+    hamburger?.querySelectorAll("span").forEach((s) => {
+      s.style.transform = "";
+      s.style.opacity = "1";
+    });
+  }
 
   // Update active states on scroll
   function onScroll() {
@@ -101,20 +116,39 @@ export function initNavbar() {
         : "";
       if (i === 1) s.style.opacity = isOpen ? "0" : "1";
     });
+
+    // Show / hide backdrop
+    if (backdrop) {
+      if (isOpen) {
+        backdrop.style.display = "block";
+        // Allow display:block to paint before triggering opacity transition
+        requestAnimationFrame(() => backdrop.classList.add("active"));
+      } else {
+        backdrop.classList.remove("active");
+        backdrop.addEventListener("transitionend", () => {
+          backdrop.style.display = "none";
+        }, { once: true });
+      }
+    }
   });
 
   // Close mobile drawer on link click
   allNavLinks.forEach((link) => {
     link.addEventListener("click", () => {
       if (navLinks.classList.contains("open")) {
-        navLinks.classList.remove("open");
-        hamburger?.setAttribute("aria-expanded", "false");
-        hamburger?.querySelectorAll("span").forEach((s) => {
-          s.style.transform = "";
-          s.style.opacity = "1";
-        });
+        closeMenu();
       }
     });
+  });
+
+  // Close mobile drawer when clicking outside (on the backdrop)
+  backdrop?.addEventListener("click", closeMenu);
+
+  // Also close on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navLinks.classList.contains("open")) {
+      closeMenu();
+    }
   });
 
   // Initial update
