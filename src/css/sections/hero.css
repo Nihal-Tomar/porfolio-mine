@@ -586,7 +586,6 @@
     order: -1;
     max-width: 420px;
     height: 420px;
-    overflow: hidden;
   }
 
   .hero-ambient-glow {
@@ -636,6 +635,65 @@
   }
 }
 
+@media (max-width: 520px) {
+  .hero-name {
+    font-size: clamp(2.8rem, 11vw, 3.8rem);
+  }
+
+  .hero-image-wrapper {
+    max-width: 320px;
+    height: 320px;
+  }
+
+  .hero-ambient-glow {
+    width: 320px;
+    height: 320px;
+  }
+
+  .hero-contour-ring {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero-pearl-mat {
+    width: 256px;
+    height: 256px;
+  }
+
+  .hero-image-container {
+    width: 184px;
+    height: 184px;
+  }
+
+  .hero-orbit-svg {
+    width: 320px;
+    height: 320px;
+  }
+
+  .floating-badge {
+    padding: 7px 13px;
+    font-size: 11.5px;
+  }
+
+  /* Fix badge negative positioning at this size too */
+  .badge-years {
+    left: 0;
+  }
+
+  .badge-stack {
+    right: 0;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+}
+
 /* ── 430px: Small phones (360–430px) ───────────────────────────── */
 @media (max-width: 430px) {
   .hero {
@@ -649,7 +707,6 @@
   .hero-image-wrapper {
     max-width: 280px;
     height: 280px;
-    overflow: hidden;
   }
 
   .hero-ambient-glow {
@@ -711,67 +768,6 @@
     overflow: hidden;
     white-space: nowrap;
     max-width: 100%;
-  }
-}
-
-@media (max-width: 520px) {
-  .hero-name {
-    font-size: clamp(2.8rem, 11vw, 3.8rem);
-  }
-
-  .hero-image-wrapper {
-    max-width: 320px;
-    height: 320px;
-    overflow: hidden;
-  }
-
-  .hero-ambient-glow {
-    width: 320px;
-    height: 320px;
-  }
-
-  .hero-contour-ring {
-    width: 280px;
-    height: 280px;
-  }
-
-  .hero-pearl-mat {
-    width: 256px;
-    height: 256px;
-  }
-
-  .hero-image-container {
-    width: 184px;
-    height: 184px;
-  }
-
-  /* Match orbit SVG to wrapper size to prevent horizontal overflow */
-  .hero-orbit-svg {
-    width: 320px;
-    height: 320px;
-  }
-
-  .floating-badge {
-    padding: 7px 13px;
-    font-size: 11.5px;
-  }
-
-  /* Fix badge negative positioning at this size too */
-  .badge-years {
-    left: 0;
-  }
-
-  .badge-stack {
-    right: 0;
-  }
-
-  .hero-cta {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .hero-cta .btn {
-    width: 100%;
   }
 }
 
