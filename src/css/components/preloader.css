@@ -1,26 +1,30 @@
 /* ══════════════════════════════════════════════════════════════════
-   PRELOADER — NIHAL SINGH TOMAR (<NS/>)
-   Design DNA: Editorial, Architectural, Light-First Aesthetic
-   Surface: Warm Pearl Cream (#FAF7F2) + 72px Architectural Grid
-   Emblem: Orbital Core Ring + Counter-Rotating SVG Ellipses
-   Typography: Instrument Serif + DM Sans
+   PRELOADER — NIHAL SINGH TOMAR (Precision Radar & Orbital HUD)
+   Light-first Alabaster Cream (#FAF9F6) with Dark Mode (#060913)
    ══════════════════════════════════════════════════════════════════ */
 
 #preloader,
 #pl {
   position: fixed;
   inset: 0;
-  z-index: 99999;
-  background-color: #FAF7F2;
+  z-index: 9999;
+  background-color: #FAF9F6;
+  color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  transition: transform 700ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
 }
 
-/* Crisp 72px × 72px Architectural Grid Background */
+[data-theme="dark"] #preloader,
+[data-theme="dark"] #pl {
+  background-color: #060913;
+  color: #F8FAFC;
+}
+
+/* Fine Architectural Square Grid Overlay (46px) */
 #preloader::before,
 #pl::before {
   content: "";
@@ -28,185 +32,415 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(36, 33, 42, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(36, 33, 42, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
   z-index: 1;
 }
 
-/* Soft Radial Lavender Glow Layer Behind Loader */
-.pl-ambient-glow {
+[data-theme="dark"] #preloader::before,
+[data-theme="dark"] #pl::before {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+}
+
+/* Full-Viewport Radial Radar Geometry */
+.pl-radar-bg {
   position: absolute;
-  width: 580px;
-  height: 580px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, rgba(201, 184, 255, 0.34) 0%, rgba(250, 247, 242, 0) 62%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 1;
 }
 
-/* ─── FOUR CORNER REGISTRATION BRACKETS ──────────────────────── */
-.pl-bracket {
+.pl-radar-ring {
+  stroke: rgba(71, 85, 105, 0.12);
+}
+
+.pl-radar-ring--outer {
+  stroke: rgba(71, 85, 105, 0.08);
+}
+
+.pl-radar-line {
+  stroke: rgba(71, 85, 105, 0.12);
+}
+
+.pl-radar-line--diag {
+  stroke: rgba(71, 85, 105, 0.085);
+}
+
+.pl-radar-dot {
+  fill: rgba(100, 116, 139, 0.35);
+}
+
+.pl-sonar-arc {
+  stroke: rgba(99, 102, 241, 0.18);
+}
+
+[data-theme="dark"] .pl-radar-ring {
+  stroke: rgba(148, 163, 184, 0.08);
+}
+
+[data-theme="dark"] .pl-radar-ring--outer {
+  stroke: rgba(148, 163, 184, 0.055);
+}
+
+[data-theme="dark"] .pl-radar-line {
+  stroke: rgba(148, 163, 184, 0.07);
+}
+
+[data-theme="dark"] .pl-radar-line--diag {
+  stroke: rgba(148, 163, 184, 0.055);
+}
+
+[data-theme="dark"] .pl-radar-dot {
+  fill: rgba(103, 232, 249, 0.55);
+}
+
+/* Soft Ambient Lavender/Periwinkle Spotlight Bloom */
+.pl-ambient-glow {
   position: absolute;
-  width: 28px;
-  height: 28px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(167, 139, 250, 0.18) 0%,
+    rgba(99, 102, 241, 0.09) 38%,
+    rgba(250, 249, 246, 0) 70%
+  );
+  filter: blur(48px);
   pointer-events: none;
   z-index: 2;
 }
 
+[data-theme="dark"] .pl-ambient-glow {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(99, 102, 241, 0.22) 0%,
+    rgba(103, 232, 249, 0.1) 36%,
+    rgba(6, 9, 19, 0) 70%
+  );
+}
+
+/* Delicate L-Shaped Corner Crop Marks */
+.pl-bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0.5;
+  z-index: 3;
+}
+
 .pl-bracket--tl {
-  top: 28px;
-  left: 28px;
-  border-top: 1px solid rgba(36, 33, 42, 0.25);
-  border-left: 1px solid rgba(36, 33, 42, 0.25);
+  top: 20px;
+  left: 20px;
+  border-top: 1px solid #94a3b8;
+  border-left: 1px solid #94a3b8;
 }
 
 .pl-bracket--tr {
-  top: 28px;
-  right: 28px;
-  border-top: 1px solid rgba(36, 33, 42, 0.25);
-  border-right: 1px solid rgba(36, 33, 42, 0.25);
+  top: 20px;
+  right: 20px;
+  border-top: 1px solid #94a3b8;
+  border-right: 1px solid #94a3b8;
 }
 
 .pl-bracket--bl {
-  bottom: 28px;
-  left: 28px;
-  border-bottom: 1px solid rgba(36, 33, 42, 0.25);
-  border-left: 1px solid rgba(36, 33, 42, 0.25);
+  bottom: 20px;
+  left: 20px;
+  border-bottom: 1px solid #94a3b8;
+  border-left: 1px solid #94a3b8;
 }
 
 .pl-bracket--br {
-  bottom: 28px;
-  right: 28px;
-  border-bottom: 1px solid rgba(36, 33, 42, 0.25);
-  border-right: 1px solid rgba(36, 33, 42, 0.25);
+  bottom: 20px;
+  right: 20px;
+  border-bottom: 1px solid #94a3b8;
+  border-right: 1px solid #94a3b8;
 }
 
-/* ─── CENTRE STAGE ────────────────────────────────────────────── */
+[data-theme="dark"] .pl-bracket {
+  opacity: 0.28;
+}
+
+[data-theme="dark"] .pl-bracket--tl,
+[data-theme="dark"] .pl-bracket--tr,
+[data-theme="dark"] .pl-bracket--bl,
+[data-theme="dark"] .pl-bracket--br {
+  border-color: #a5b4fc;
+}
+
+/* ─── SUBTLE CORNER TELEMETRY HUD ────────────────────────────── */
+.pl-hud {
+  position: absolute;
+  z-index: 4;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+[data-theme="dark"] .pl-hud {
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.pl-hud--tl {
+  top: 24px;
+  left: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pl-hud--tr {
+  top: 24px;
+  right: 28px;
+  text-align: right;
+}
+
+.pl-hud--bl {
+  bottom: 24px;
+  left: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pl-hud--bc {
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.pl-hud--br {
+  bottom: 24px;
+  right: 28px;
+  text-align: right;
+}
+
+.pl-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6366f1;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.85);
+  animation: pl-hud-pulse 1.6s ease-in-out infinite;
+}
+
+[data-theme="dark"] .pl-pulse-dot {
+  background: #67e8f9;
+  box-shadow: 0 0 8px rgba(103, 232, 249, 0.9);
+}
+
+@keyframes pl-hud-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+/* ─── CENTRE STAGE ───────────────────────────────────────────── */
 .pl-stage {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 0 24px;
+  padding: 0 20px;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ─── CENTRAL ORBITAL EMBLEM ASSEMBLY ────────────────────────── */
+/* ─── COMPASS DIAL, ORBITALS & CORE ──────────────────────────── */
 .pl-emblem-wrap {
   position: relative;
-  width: 180px;
-  height: 180px;
+  width: 250px;
+  height: 250px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
 }
 
-/* Two Tilted Elliptical Orbits SVG (210px × 210px) */
 .pl-orbits-svg {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 210px;
-  height: 210px;
+  width: 260px;
+  height: 260px;
   pointer-events: none;
   z-index: 1;
 }
 
 .pl-orbit-1 {
-  transform-origin: 105px 105px;
-  animation: pl-spin-slow 24s linear infinite;
+  transform-origin: 130px 130px;
+  animation: pl-spin-slow 20s linear infinite;
 }
 
 .pl-orbit-2 {
-  transform-origin: 105px 105px;
-  animation: pl-spin-reverse 20s linear infinite;
+  transform-origin: 130px 130px;
+  animation: pl-spin-reverse 16s linear infinite;
+}
+
+.pl-sat-indigo {
+  filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.75));
+}
+
+.pl-sat-cyan {
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.85));
 }
 
 @keyframes pl-spin-slow {
-  0% { transform: rotate(-28deg); }
-  100% { transform: rotate(332deg); }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 @keyframes pl-spin-reverse {
-  0% { transform: rotate(24deg); }
-  100% { transform: rotate(-336deg); }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
 }
 
-/* SVG Circular Progress Ring (124px × 124px) */
 .pl-ring-svg {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 124px;
-  height: 124px;
+  width: 240px;
+  height: 240px;
   pointer-events: none;
   z-index: 4;
 }
 
+.pl-dial-tick {
+  stroke: rgba(100, 116, 139, 0.45);
+  stroke-width: 1;
+  stroke-linecap: round;
+  transition: stroke 160ms ease;
+}
+
+.pl-dial-tick.is-active {
+  stroke: #4f46e5;
+}
+
+[data-theme="dark"] .pl-dial-tick {
+  stroke: rgba(148, 163, 184, 0.28);
+}
+
+[data-theme="dark"] .pl-dial-tick.is-active {
+  stroke: rgba(103, 232, 249, 0.85);
+}
+
+.pl-compass-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  fill: rgba(100, 116, 139, 0.8);
+  letter-spacing: 0.08em;
+}
+
+[data-theme="dark"] .pl-compass-label {
+  fill: rgba(148, 163, 184, 0.75);
+}
+
 .pl-ring-track {
   fill: none;
-  stroke: rgba(36, 59, 128, 0.14);
+  stroke: rgba(15, 23, 42, 0.08);
   stroke-width: 2.5;
+}
+
+[data-theme="dark"] .pl-ring-track {
+  stroke: rgba(255, 255, 255, 0.08);
 }
 
 .pl-ring-arc {
   fill: none;
-  stroke: #243B80;
   stroke-width: 2.5;
   stroke-linecap: round;
-  stroke-dasharray: 364.42;
-  stroke-dashoffset: 364.42;
-  transition: stroke-dashoffset 0.15s ease-out;
+  stroke-dasharray: 515.22;
+  stroke-dashoffset: 515.22;
+  filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.35));
 }
 
-.pl-ring-dot {
-  fill: #243B80;
-  filter: drop-shadow(0 0 5px rgba(36, 59, 128, 0.55));
-  transition: cx 0.15s ease-out, cy 0.15s ease-out;
+[data-theme="dark"] .pl-ring-arc {
+  filter: drop-shadow(0 0 6px rgba(103, 232, 249, 0.5));
 }
 
-/* Soft Pearl Core Circle (116px × 116px) */
 .pl-core-circle {
-  width: 116px;
-  height: 116px;
+  width: 144px;
+  height: 144px;
   border-radius: 50%;
-  background-color: #F6F3EC;
-  border: 1px solid rgba(36, 33, 42, 0.08);
-  box-shadow: 0 10px 30px rgba(36, 33, 42, 0.05);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(199, 210, 254, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 36px rgba(49, 46, 129, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 3;
 }
 
-.pl-logo-text {
-  font-family: 'DM Sans', -apple-system, sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #243B80;
+[data-theme="dark"] .pl-core-circle {
+  background: rgba(11, 16, 32, 0.8);
+  border-color: rgba(165, 180, 252, 0.25);
+  box-shadow:
+    inset 0 0 22px rgba(129, 140, 248, 0.16),
+    0 12px 36px rgba(0, 0, 0, 0.55);
 }
 
-/* ─── EDITORIAL TYPOGRAPHY ───────────────────────────────────── */
+.pl-logo-img {
+  width: 74%;
+  height: 74%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .pl-logo-img {
+  mix-blend-mode: normal;
+  border-radius: 12px;
+}
+
+/* ─── CENTER TYPOGRAPHY ──────────────────────────────────────── */
 .pl-brand-headline {
-  margin-top: 20px;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  margin-top: 16px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-variation-settings: "opsz" 72;
   line-height: 1.05;
-  letter-spacing: -0.015em;
-  color: #24212A;
-  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .pl-brand-headline {
+  color: #F8FAFC;
 }
 
 .pl-italic-accent {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-style: italic;
-  color: #243B80;
+  color: #312e81;
+}
+
+[data-theme="dark"] .pl-italic-accent {
+  color: #a78bfa;
 }
 
 .pl-role-eyebrow {
@@ -215,71 +449,183 @@
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.28em;
-  color: #5C5962;
+  letter-spacing: 0.22em;
+  color: #475569;
 }
 
-/* ─── MINIMALIST PROGRESS BAR ────────────────────────────────── */
+[data-theme="dark"] .pl-role-eyebrow {
+  color: #CBD5E1;
+}
+
+.pl-sub-tagline {
+  margin-top: 5px;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .pl-sub-tagline {
+  color: #64748B;
+}
+
+/* ─── CENTRAL LINEAR PROGRESS BAR ────────────────────────────── */
 .pl-bar-container {
-  width: min(320px, 78vw);
-  margin-top: 28px;
+  width: 360px;
+  max-width: 86vw;
+  margin-top: 22px;
 }
 
 .pl-bar-track {
   width: 100%;
-  height: 2px;
+  height: 6px;
   border-radius: 9999px;
-  background: rgba(36, 33, 42, 0.12);
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   overflow: hidden;
+  padding: 0;
+}
+
+[data-theme="dark"] .pl-bar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .pl-bar-fill {
+  position: relative;
   height: 100%;
-  width: 0%;
-  background: #243B80;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
   border-radius: 9999px;
-  transition: width 0.12s ease-out;
+  background: linear-gradient(90deg, #312e81 0%, #6366f1 40%, #a78bfa 72%, #22d3ee 100%);
+  will-change: transform;
+}
+
+.pl-bar-edge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: #22d3ee;
+  box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.75);
+  border-radius: 9999px;
 }
 
 .pl-meta-row {
-  margin-top: 10px;
+  margin-top: 9px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'DM Sans', -apple-system, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.pl-welcome-msg {
-  color: #5C5962;
-  font-weight: 500;
-}
-
-.pl-pct-num {
-  color: #243B80;
-  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 
-/* ─── EDITORIAL CURTAIN EXIT ─────────────────────────────────── */
-#preloader.pl-exit,
-#pl.pl-exit {
+.pl-syst-label {
+  color: #334155;
+  letter-spacing: 0.08em;
+}
+
+.pl-pct-num {
+  color: #0f172a;
+  font-weight: 600;
+  min-width: 3.2em;
+  text-align: right;
+}
+
+[data-theme="dark"] .pl-syst-label {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .pl-pct-num {
+  color: #E2E8F0;
+}
+
+/* ─── CINEMATIC CURTAIN EXIT ─────────────────────────────────── */
+#preloader.pl-fade-content .pl-stage,
+#preloader.pl-fade-content .pl-hud {
   opacity: 0;
   transform: translateY(-16px);
+}
+
+#preloader.pl-fade-content .pl-hud--bc {
+  transform: translate(-50%, -16px);
+}
+
+#preloader.pl-exit,
+#pl.pl-exit {
+  transform: translateY(-100%);
   pointer-events: none;
+}
+
+/* ─── RESPONSIVE ADJUSTMENTS ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .pl-hud--tr,
+  .pl-hud--bc,
+  .pl-hud--br {
+    display: none;
+  }
+
+  .pl-hud--tl {
+    top: 18px;
+    left: 18px;
+  }
+
+  .pl-hud--bl {
+    bottom: 18px;
+    left: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pl-emblem-wrap {
+    width: 220px;
+    height: 220px;
+  }
+
+  .pl-orbits-svg {
+    width: 230px;
+    height: 230px;
+  }
+
+  .pl-ring-svg {
+    width: 210px;
+    height: 210px;
+  }
+
+  .pl-core-circle {
+    width: 126px;
+    height: 126px;
+  }
+
+  .pl-bar-container {
+    width: 270px;
+  }
+
+  .pl-sub-tagline {
+    font-size: 9.5px;
+  }
+
+  .pl-meta-row {
+    font-size: 10px;
+  }
 }
 
 /* ─── ACCESSIBILITY & REDUCED MOTION ─────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .pl-orbit-1,
-  .pl-orbit-2 {
+  .pl-orbit-2,
+  .pl-pulse-dot {
     animation: none !important;
   }
 
   #preloader,
   #pl {
-    transition: opacity 0.3s ease !important;
+    transition: opacity 0.25s ease !important;
     transform: none !important;
   }
 }

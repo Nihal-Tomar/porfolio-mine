@@ -42,7 +42,7 @@
 
 /* ─── Hero Left Column ─────────────────────────────────────────── */
 .hero-greeting {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Fraunces', Georgia, 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
   font-size: clamp(1.35rem, 1.85vw, 1.55rem);
   font-weight: 500;
   font-variation-settings: "opsz" 48;

@@ -74,7 +74,7 @@ function initGreeting() {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReduced) return;
 
-  const greetings = ["Hello!", "Namaste!", "Bonjour!", "Aloha!", "Ciao!", "Konnichiwa!"];
+  const greetings = ["Hello!", "Namaste!", "Bonjour!", "Aloha!", "Ciao!", "こんにちは!"];
   const HOLD_MS = 2800;
   const FADE_MS = 420;
   let index = 0;

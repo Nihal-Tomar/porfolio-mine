@@ -1,177 +1,162 @@
 /* ══════════════════════════════════════════════════════════════════
-   PRELOADER CONTROLLER — NIHAL SINGH TOMAR (<NS/>)
-   Smooth timing, mathematical clamping (0% to 100%),
-   and editorial curtain exit transition.
+   PRELOADER CONTROLLER — NIHAL SINGH TOMAR (Precision Radar HUD)
+   Single rAF loop (1500ms ease-out), immediate start, session memory,
+   and clean upward curtain exit with no re-triggering.
    ══════════════════════════════════════════════════════════════════ */
 
 (function () {
   'use strict';
 
-  /* ── Reduced motion check ─────────────────────────────────── */
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.__ntPreloaderRunning) return;
+  window.__ntPreloaderRunning = true;
 
-  /* ── DOM Elements ─────────────────────────────────────────── */
+  const SESSION_KEY = 'nt_preloader_seen';
   const pl = document.getElementById('preloader') || document.getElementById('pl');
   if (!pl) return;
 
-  const arcEl = pl.querySelector('.pl-ring-arc') || pl.querySelector('.pl-arc');
-  const dotEl = pl.querySelector('.pl-ring-dot') || pl.querySelector('.pl-dot');
-  const fillEl = pl.querySelector('.pl-bar-fill');
-  const pctEl = pl.querySelector('.pl-pct-num') || pl.querySelector('.pl-pct');
-  const msgEl = pl.querySelector('.pl-welcome-msg') || pl.querySelector('.pl-msg');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── Arc Geometry: r=58 in 124x124 SVG, Circumference ≈ 364.42 ─ */
-  const R = 58;
+  function removePreloaderImmediately() {
+    document.body.style.overflow = '';
+    if (pl.parentNode) {
+      pl.parentNode.removeChild(pl);
+    } else {
+      pl.style.display = 'none';
+    }
+  }
+
+  /* ── Bypass only if reduced motion is preferred ────────────── */
+  if (reducedMotion) {
+    removePreloaderImmediately();
+    return;
+  }
+
+  /* Lock scrolling while mounted */
+  document.body.style.overflow = 'hidden';
+
+  const arcEl = pl.querySelector('.pl-ring-arc');
+  const fillEl = pl.querySelector('.pl-bar-fill');
+  const pctEl = pl.querySelector('.pl-pct-num');
+  const systCodeEl = pl.querySelector('#plSystCode');
+  const heroStateEl = pl.querySelector('#plHeroState');
+  const texturePctEl = pl.querySelector('#plTexturePct');
+  const assetCountEl = pl.querySelector('#plAssetCount');
+  const ticksGroup = pl.querySelector('#plDialTicks');
+
+  /* ── Generate 72 calibrated radial dial ticks (every 5deg) ──── */
+  const TOTAL_TICKS = 72;
+  const tickEls = [];
+  if (ticksGroup) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    for (let i = 0; i < TOTAL_TICKS; i++) {
+      const angle = (i / TOTAL_TICKS) * 2 * Math.PI - Math.PI / 2;
+      const isMajor = i % 6 === 0;
+      const rInner = isMajor ? 89 : 92.5;
+      const rOuter = 98;
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', (120 + rInner * Math.cos(angle)).toFixed(2));
+      line.setAttribute('y1', (120 + rInner * Math.sin(angle)).toFixed(2));
+      line.setAttribute('x2', (120 + rOuter * Math.cos(angle)).toFixed(2));
+      line.setAttribute('y2', (120 + rOuter * Math.sin(angle)).toFixed(2));
+      line.setAttribute('class', 'pl-dial-tick');
+      ticksGroup.appendChild(line);
+      tickEls.push(line);
+    }
+  }
+
+  /* ── Arc Geometry: r=82 in 240x240 SVG, Circumference ≈ 515.22 ─ */
+  const R = 82;
   const CIRC = 2 * Math.PI * R;
   if (arcEl) {
     arcEl.style.strokeDasharray = CIRC;
     arcEl.style.strokeDashoffset = CIRC;
   }
 
-  /* ── State variables ──────────────────────────────────────── */
-  let currentPct = 0;
-  let targetPct = 0;
-  let isExiting = false;
-  let counterRaf = null;
+  let hasFinished = false;
+  let rafId = null;
+  let startTime = null;
 
-  /* Helper to clamp numbers strictly between 0 and 100 */
-  function clamp(val) {
-    if (isNaN(val)) return 0;
-    return Math.max(0, Math.min(100, Math.round(val)));
-  }
+  /* ── Synchronized Visual Update ───────────────────────────── */
+  function updateVisuals(progress) {
+    const p = Math.max(0, Math.min(100, progress));
+    const padded3 = String(p).padStart(3, '0');
+    const padded2 = String(p).padStart(2, '0');
+    const assetsLoaded = Math.round((p / 100) * 112);
 
-  /* ── Update Visual State ──────────────────────────────────── */
-  function updateVisuals(pct) {
-    const safePct = clamp(pct);
+    if (pctEl) pctEl.textContent = p + '%';
+    if (systCodeEl) systCodeEl.textContent = padded3;
+    if (texturePctEl) texturePctEl.textContent = padded2 + '%';
+    if (assetCountEl) assetCountEl.textContent = String(assetsLoaded);
+    if (heroStateEl) heroStateEl.textContent = p >= 30 ? 'OK' : 'WAIT';
 
-    /* Text percentage */
-    if (pctEl) {
-      pctEl.textContent = safePct + '%';
-    }
-
-    /* Bar fill */
     if (fillEl) {
-      fillEl.style.width = safePct + '%';
+      fillEl.style.transform = 'scaleX(' + (p / 100).toFixed(4) + ')';
     }
 
-    /* SVG Circular Progress Arc */
     if (arcEl) {
-      const offset = CIRC * (1 - (safePct / 100));
+      const offset = CIRC * (1 - p / 100);
       arcEl.style.strokeDashoffset = Math.max(0, Math.min(CIRC, offset));
     }
 
-    /* Leading dot position on the arc endpoint */
-    if (dotEl) {
-      if (safePct <= 0) {
-        dotEl.style.opacity = '0';
-      } else {
-        dotEl.style.opacity = '1';
-        const angle = -Math.PI / 2 + (safePct / 100) * 2 * Math.PI;
-        const cx = 62 + R * Math.cos(angle);
-        const cy = 62 + R * Math.sin(angle);
-        dotEl.setAttribute('cx', cx.toFixed(2));
-        dotEl.setAttribute('cy', cy.toFixed(2));
+    if (tickEls.length) {
+      const activeCount = Math.round((p / 100) * TOTAL_TICKS);
+      for (let i = 0; i < TOTAL_TICKS; i++) {
+        tickEls[i].classList.toggle('is-active', i < activeCount);
       }
     }
 
-    /* Accessibility ARIA update */
-    pl.setAttribute('aria-label', 'Loading ' + safePct + '%');
+    pl.setAttribute('aria-label', 'Loading ' + p + '%');
   }
 
-  /* ── Smooth Counter Animation Loop (rAF) ──────────────────── */
-  function animateProgress() {
-    if (isExiting) return;
+  /* ── Single Reliable rAF Loop (1500ms ease-out) ───────────── */
+  const DURATION = 1500;
 
-    if (currentPct < targetPct) {
-      const diff = targetPct - currentPct;
-      const step = Math.max(0.5, diff * 0.14);
-      currentPct = Math.min(targetPct, currentPct + step);
-      updateVisuals(currentPct);
-    }
+  function tick(now) {
+    if (hasFinished) return;
+    if (startTime === null) startTime = now;
 
-    if (currentPct >= 100) {
+    const elapsed = Math.max(0, now - startTime);
+    const t = Math.min(1, elapsed / DURATION);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const progress = Math.min(100, Math.round(eased * 100));
+
+    updateVisuals(progress);
+
+    if (t < 1 && progress < 100) {
+      rafId = requestAnimationFrame(tick);
+    } else {
       triggerExit();
-      return;
-    }
-
-    counterRaf = requestAnimationFrame(animateProgress);
-  }
-
-  /* ── Natural Progress Simulation (~1.1s - 1.4s) ───────────── */
-  const startTime = performance.now();
-  const DURATION = reducedMotion ? 400 : 1200; // ms to reach ~95% naturally
-
-  let windowLoaded = false;
-
-  function simulate() {
-    const elapsed = performance.now() - startTime;
-    const progressRatio = Math.min(1, elapsed / DURATION);
-
-    // Ease-out cubic curve up to 96%
-    const naturalTarget = 15 + Math.round((1 - Math.pow(1 - progressRatio, 2.5)) * 81);
-    targetPct = Math.max(targetPct, clamp(naturalTarget));
-
-    if (progressRatio < 1 && !windowLoaded) {
-      setTimeout(simulate, 60);
     }
   }
 
-  simulate();
-  animateProgress();
+  rafId = requestAnimationFrame(tick);
 
-  /* ── Complete when window.onload fires ────────────────────── */
-  function onComplete() {
-    windowLoaded = true;
-    targetPct = 100;
-  }
-
-  if (document.readyState === 'complete') {
-    onComplete();
-  } else {
-    window.addEventListener('load', onComplete, { once: true });
-    // Safety fallback timeout
-    setTimeout(onComplete, 2400);
-  }
-
-  /* ── Curtain Exit Animation ───────────────────────────────── */
+  /* ── Curtain Exit Transition ──────────────────────────────── */
   function triggerExit() {
-    if (isExiting) return;
-    isExiting = true;
-    if (counterRaf) cancelAnimationFrame(counterRaf);
+    if (hasFinished) return;
+    hasFinished = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
 
-    // Ensure 100% is displayed
     updateVisuals(100);
 
-    // Pause 150ms at 100% for satisfaction before lifting curtain
+    try {
+      sessionStorage.setItem(SESSION_KEY, '1');
+    } catch (_) {
+      // Ignore storage errors
+    }
+
     setTimeout(function () {
-      pl.classList.add('pl-exit');
+      pl.classList.add('pl-fade-content');
 
-      // Unhide and reveal page content
-      revealPortfolio();
+      setTimeout(function () {
+        pl.classList.add('pl-exit');
 
-      function cleanup() {
-        if (pl.parentNode) {
-          pl.parentNode.removeChild(pl);
-        } else {
-          pl.style.display = 'none';
-        }
-        document.body.style.overflow = '';
-      }
-
-      pl.addEventListener('transitionend', cleanup, { once: true });
-      setTimeout(cleanup, 650); // Fallback
-    }, reducedMotion ? 50 : 150);
+        pl.addEventListener('transitionend', removePreloaderImmediately, { once: true });
+        setTimeout(removePreloaderImmediately, 780);
+      }, 120);
+    }, 150);
   }
-
-  /* Reveal portfolio content cleanly */
-  function revealPortfolio() {
-    const elements = ['.navbar', '.hero', '#particles-js', '#scroll-progress', '#side-nav'];
-    elements.forEach(function (sel) {
-      const el = document.querySelector(sel);
-      if (el) {
-        el.classList.remove('pl-hidden-until-ready');
-      }
-    });
-  }
-
 })();

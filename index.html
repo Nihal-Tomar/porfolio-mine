@@ -66,68 +66,159 @@
 <body>
 
   <!-- ═══════════════════════════════════════════════════════
-       PRELOADER #preloader
-       Editorial Architectural Aesthetic matching Hero DNA
+       PRELOADER #preloader — Precision Radar & Orbital HUD
        ═══════════════════════════════════════════════════════ -->
   <div id="preloader" role="status" aria-live="polite" aria-label="Loading 0%">
+    <!-- Full-Viewport Radial Radar Geometry -->
+    <svg class="pl-radar-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <!-- Concentric Radar Rings -->
+      <circle class="pl-radar-ring" cx="600" cy="400" r="170" fill="none" stroke-width="1" />
+      <circle class="pl-radar-ring" cx="600" cy="400" r="265" fill="none" stroke-width="1" />
+      <circle class="pl-radar-ring" cx="600" cy="400" r="365" fill="none" stroke-width="1" />
+      <circle class="pl-radar-ring pl-radar-ring--outer" cx="600" cy="400" r="475" fill="none" stroke-width="1" />
 
-    <!-- Soft Radial Lavender Glow Layer Behind Loader -->
+      <!-- Horizontal, Vertical & Diagonal Crosshairs -->
+      <line class="pl-radar-line" x1="0" y1="400" x2="1200" y2="400" stroke-width="1" />
+      <line class="pl-radar-line" x1="600" y1="0" x2="600" y2="800" stroke-width="1" />
+      <line class="pl-radar-line pl-radar-line--diag" x1="200" y1="0" x2="1000" y2="800" stroke-width="1" />
+      <line class="pl-radar-line pl-radar-line--diag" x1="1000" y1="0" x2="200" y2="800" stroke-width="1" />
+
+      <!-- Radiating Sonar / Signal Arc Ripples Left & Right -->
+      <path class="pl-sonar-arc" d="M 465 325 A 155 155 0 0 0 465 475" fill="none" stroke-width="1" />
+      <path class="pl-sonar-arc" d="M 447 312 A 175 175 0 0 0 447 488" fill="none" stroke-width="1" />
+      <path class="pl-sonar-arc" d="M 429 299 A 195 195 0 0 0 429 501" fill="none" stroke-width="1" />
+      <path class="pl-sonar-arc" d="M 411 286 A 215 215 0 0 0 411 514" fill="none" stroke-width="1" />
+      <path class="pl-sonar-arc" d="M 393 273 A 235 235 0 0 0 393 527" fill="none" stroke-width="1" />
+
+      <path class="pl-sonar-arc" d="M 735 325 A 155 155 0 0 1 735 475" fill="none" stroke-width="1" />
+      <path class="pl-sonar-arc" d="M 753 312 A 175 175 0 0 1 753 488" fill="none" stroke-width="1" />
+      <path class="pl-sonar-arc" d="M 771 299 A 195 195 0 0 1 771 501" fill="none" stroke-width="1" />
+      <path class="pl-sonar-arc" d="M 789 286 A 215 215 0 0 1 789 514" fill="none" stroke-width="1" />
+      <path class="pl-sonar-arc" d="M 807 273 A 235 235 0 0 1 807 527" fill="none" stroke-width="1" />
+
+      <!-- Junction Dots at Diagonal & Cardinal Ring Intersections -->
+      <circle class="pl-radar-dot" cx="720.2" cy="279.8" r="2.5" />
+      <circle class="pl-radar-dot" cx="479.8" cy="279.8" r="2.5" />
+      <circle class="pl-radar-dot" cx="720.2" cy="520.2" r="2.5" />
+      <circle class="pl-radar-dot" cx="479.8" cy="520.2" r="2.5" />
+      <circle class="pl-radar-dot" cx="787.4" cy="212.6" r="2.5" />
+      <circle class="pl-radar-dot" cx="412.6" cy="212.6" r="2.5" />
+      <circle class="pl-radar-dot" cx="787.4" cy="587.4" r="2.5" />
+      <circle class="pl-radar-dot" cx="412.6" cy="587.4" r="2.5" />
+      <circle class="pl-radar-dot" cx="858.1" cy="141.9" r="2.5" />
+      <circle class="pl-radar-dot" cx="341.9" cy="141.9" r="2.5" />
+      <circle class="pl-radar-dot" cx="858.1" cy="658.1" r="2.5" />
+      <circle class="pl-radar-dot" cx="341.9" cy="658.1" r="2.5" />
+      <circle class="pl-radar-dot" cx="335" cy="400" r="2.5" />
+      <circle class="pl-radar-dot" cx="865" cy="400" r="2.5" />
+      <circle class="pl-radar-dot" cx="235" cy="400" r="2.5" />
+      <circle class="pl-radar-dot" cx="965" cy="400" r="2.5" />
+    </svg>
+
+    <!-- Ambient Lavender/Periwinkle Spotlight Bloom -->
     <div class="pl-ambient-glow" aria-hidden="true"></div>
 
-    <!-- Four Corner Registration Brackets -->
+    <!-- Delicate L-shaped Corner Crop Marks -->
     <div class="pl-bracket pl-bracket--tl" aria-hidden="true"></div>
     <div class="pl-bracket pl-bracket--tr" aria-hidden="true"></div>
     <div class="pl-bracket pl-bracket--bl" aria-hidden="true"></div>
     <div class="pl-bracket pl-bracket--br" aria-hidden="true"></div>
 
+    <!-- Top-Left Telemetry -->
+    <div class="pl-hud pl-hud--tl" aria-hidden="true">
+      <span class="pl-pulse-dot"></span>
+      <span>NT // CORE_LOADER_v2.4</span>
+    </div>
+
+    <!-- Top-Right Telemetry -->
+    <div class="pl-hud pl-hud--tr" aria-hidden="true">
+      <span>28.6139° N, 77.2090° E // DELHI, IN</span>
+    </div>
+
     <!-- Centre Stage -->
     <div class="pl-stage">
-
-      <!-- Central Orbital <NS/> Emblem (180px × 180px) -->
+      <!-- Compass Dial, Crossing Orbitals & /nt-logo.png Core -->
       <div class="pl-emblem-wrap">
-        <!-- Two Tilted Elliptical Orbits SVG (210px × 210px) -->
-        <svg class="pl-orbits-svg" viewBox="0 0 210 210" width="210" height="210" aria-hidden="true">
-          <ellipse class="pl-orbit-1" cx="105" cy="105" rx="96" ry="56" fill="none" stroke="rgba(139, 124, 200, 0.55)"
-            stroke-width="1" transform="rotate(-28 105 105)" />
-          <ellipse class="pl-orbit-2" cx="105" cy="105" rx="96" ry="56" fill="none" stroke="rgba(36, 33, 42, 0.40)"
-            stroke-width="1" transform="rotate(24 105 105)" />
+        <!-- Dual Crossing Tilted 3D Orbital Ellipses -->
+        <svg class="pl-orbits-svg" viewBox="0 0 260 260" width="260" height="260" aria-hidden="true">
+          <g class="pl-orbit-1">
+            <ellipse cx="130" cy="130" rx="122" ry="56" fill="none" stroke="rgba(99, 102, 241, 0.45)"
+              stroke-width="1.2" transform="rotate(-22 130 130)" />
+            <circle class="pl-sat-indigo" cx="252" cy="130" r="3.2" fill="#6366f1" transform="rotate(-22 130 130)" />
+          </g>
+          <g class="pl-orbit-2">
+            <ellipse cx="130" cy="130" rx="122" ry="56" fill="none" stroke="rgba(34, 211, 238, 0.45)"
+              stroke-width="1.2" transform="rotate(28 130 130)" />
+            <circle class="pl-sat-cyan" cx="8" cy="130" r="3.2" fill="#22d3ee" transform="rotate(28 130 130)" />
+          </g>
         </svg>
 
-        <!-- SVG Circular Progress Ring (124px × 124px) -->
-        <svg class="pl-ring-svg" viewBox="0 0 124 124" width="124" height="124" aria-hidden="true">
-          <circle class="pl-ring-track" cx="62" cy="62" r="58" />
-          <circle class="pl-ring-arc" cx="62" cy="62" r="58" transform="rotate(-90 62 62)" />
-          <circle class="pl-ring-dot" cx="62" cy="4" r="4.5" />
+        <!-- Outer Calibrated 72-Tick Compass Ring + Synced Progress Arc -->
+        <svg class="pl-ring-svg" viewBox="0 0 240 240" width="240" height="240" aria-hidden="true">
+          <defs>
+            <linearGradient id="pl-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#312e81" />
+              <stop offset="38%" stop-color="#6366f1" />
+              <stop offset="72%" stop-color="#a78bfa" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <circle cx="120" cy="120" r="98" fill="none" stroke="rgba(100, 116, 139, 0.16)" stroke-width="1" />
+          <g class="pl-dial-ticks" id="plDialTicks"></g>
+          <text x="120" y="12" text-anchor="middle" class="pl-compass-label">N</text>
+          <text x="230" y="123" text-anchor="middle" class="pl-compass-label">E</text>
+          <text x="120" y="234" text-anchor="middle" class="pl-compass-label">S</text>
+          <text x="10" y="123" text-anchor="middle" class="pl-compass-label">W</text>
+
+          <circle class="pl-ring-track" cx="120" cy="120" r="82" />
+          <circle class="pl-ring-arc" cx="120" cy="120" r="82" stroke="url(#pl-ring-grad)" transform="rotate(-90 120 120)" />
         </svg>
 
-        <!-- Soft Pearl Core Circle (116px × 116px) -->
+        <!-- Frosted Glass Core Circle with /nt-logo.png -->
         <div class="pl-core-circle">
-          <span class="pl-logo-text">&lt;NT/&gt;</span>
+          <img src="/nt-logo.png" alt="NT Monogram" class="pl-logo-img" draggable="false" />
         </div>
       </div>
 
-      <!-- Brand Headline -->
+      <!-- Center Typography -->
       <h2 class="pl-brand-headline">
         Nihal <span class="pl-italic-accent">Singh</span> Tomar
       </h2>
+      <p class="pl-role-eyebrow">FULL-STACK ENGINEER</p>
+      <p class="pl-sub-tagline">DEVELOPER • ARCHITECT • CREATIVE</p>
 
-      <!-- Role Eyebrow -->
-      <p class="pl-role-eyebrow">FULL STACK ENGINEER</p>
-
-      <!-- Minimalist Progress Bar -->
+      <!-- Central Linear Progress Bar -->
       <div class="pl-bar-container">
         <div class="pl-bar-track">
-          <div class="pl-bar-fill"></div>
+          <div class="pl-bar-fill">
+            <span class="pl-bar-edge"></span>
+          </div>
         </div>
         <div class="pl-meta-row">
-          <span class="pl-welcome-msg">Welcome.</span>
+          <span class="pl-syst-label">INITIALIZING ENVIRONMENT // SYST_<span id="plSystCode">000</span></span>
           <span class="pl-pct-num">0%</span>
         </div>
       </div>
+    </div>
 
+    <!-- Bottom-Left Live Terminal Readout -->
+    <div class="pl-hud pl-hud--bl" aria-hidden="true">
+      <div class="pl-hud-line">▸ MOUNTING_HERO_MODULES [<span id="plHeroState">WAIT</span>]</div>
+      <div class="pl-hud-line">▸ CACHING_GL_TEXTURES [<span id="plTexturePct">00%</span>]</div>
+    </div>
+
+    <!-- Bottom-Center Telemetry -->
+    <div class="pl-hud pl-hud--bc" aria-hidden="true">
+      <span>EST. LOADING TIME: 1.5S • ASSETS LOADED: <span id="plAssetCount">0</span>/112</span>
+    </div>
+
+    <!-- Bottom-Right Telemetry -->
+    <div class="pl-hud pl-hud--br" aria-hidden="true">
+      <span>BUILD // 2026_PRODUCTION_RELEASE</span>
     </div>
   </div>
   <!-- ═══ /PRELOADER ═════════════════════════════════════════ -->
+  <script src="src/js/components/preloader.js"></script>
   <!-- Scroll Progress Bar -->
   <div id="scroll-progress"></div>
 
@@ -1350,9 +1441,6 @@
       }
     }
   </style>
-
-  <!-- Preloader Controller: runs first -->
-  <script src="src/js/components/preloader.js" defer></script>
 
   <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
