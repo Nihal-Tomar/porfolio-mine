@@ -1,16 +1,28 @@
-/* ─── 6. NAVBAR (Exact Floating Capsule Pill Architecture) ────── */
+/* ─── 6. NAVBAR (Full-Width Frosted Header Strip + Floating Pill) ────── */
 .navbar {
   position: fixed;
-  top: 20px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 0 32px;
+  padding: 12px 32px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
   transition: all var(--transition-smooth);
 }
 
+[data-theme="dark"] .navbar {
+  background: rgba(9, 13, 22, 0.75);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
 .navbar.scrolled {
-  top: 14px;
+  top: 0;
+  padding: 10px 32px;
 }
 
 .nav-container {
@@ -43,19 +55,13 @@
   transition: color var(--transition-smooth);
 }
 
-/* High contrast over dark sections and in dark mode */
-.navbar.navbar-on-dark .nav-logo,
+/* High contrast in dark mode */
 [data-theme="dark"] .nav-logo {
   color: #FFFFFF !important;
 }
 
-.navbar.navbar-on-dark .nav-logo .logo-bracket,
 [data-theme="dark"] .nav-logo .logo-bracket {
   color: var(--accent-lavender) !important;
-}
-
-.navbar.navbar-on-dark .hamburger span {
-  background: #FFFFFF;
 }
 
 /* Single Unified Floating Pill (Center) */
@@ -159,6 +165,25 @@
 
 [data-theme="dark"] .theme-toggle:hover {
   background: rgba(255, 255, 255, 0.1);
+}
+
+.theme-toggle i.theme-icon-spin {
+  animation: theme-icon-spring 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes theme-icon-spring {
+  0% {
+    transform: rotate(-90deg) scale(0.65);
+    opacity: 0.4;
+  }
+  65% {
+    transform: rotate(12deg) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
 }
 
 /* Right Nav Actions */

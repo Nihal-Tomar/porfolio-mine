@@ -31,11 +31,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/favicon.png" />
   <link rel="apple-touch-icon" href="assets/images/icons/favicon.png" />
 
-  <!-- Google Fonts: Instrument Serif + DM Sans + JetBrains Mono -->
+  <!-- Google Fonts: Fraunces + Instrument Serif + DM Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500;1,9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500;1,9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
 
   <!-- AOS (Scroll Animations) -->
@@ -191,15 +191,14 @@
   <section class="hero" id="hero">
     <div class="hero-content">
       <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
-        <p class="hero-greeting">HELLO, WORLD! 👋</p>
+        <p class="hero-greeting">
+          <span class="greeting-word" id="heroGreeting">Hello!</span>
+        </p>
         <h1 class="hero-name">
           I’m Nihal<br class="hero-name-br-mobile" /> <span class="italic-emphasis">Singh</span><br class="hero-name-br-desktop" /> <span class="hero-name-tomar">Tomar</span>
         </h1>
         <div class="hero-typed-wrapper">
-          <span class="typed-prefix">I am a </span>
-          <span class="typed-highlight"><span id="typed-highlight">MERN Stack</span></span>
-          <span class="typed-role" id="typed-role">Developer</span>
-          <span class="typed-cursor-custom">|</span>
+          <span class="typed-prefix">I am a&nbsp;</span><span class="typed-stream"><span class="typed-highlight" id="typed-highlight">MERN Stack Developer</span><span class="typed-cursor-custom" aria-hidden="true">|</span></span>
         </div>
         <p class="hero-bio">
           Passionate about building
@@ -256,11 +255,19 @@
           <g class="orbit-group orbit-group--lavender">
             <ellipse cx="300" cy="300" rx="275" ry="170" fill="none" stroke="#A78BFA" stroke-width="1.4"
               transform="rotate(-28 300 300)" />
+            <g transform="rotate(-28 300 300)">
+              <circle class="orbit-dot-halo" cx="575" cy="300" r="6" fill="rgba(167, 139, 250, 0.28)" />
+              <circle class="orbit-dot" cx="575" cy="300" r="2.6" fill="#C9B8FF" />
+            </g>
           </g>
           <!-- Orbit 2: Charcoal Orbit Ellipse (Continuous slow clockwise rotation) -->
           <g class="orbit-group orbit-group--charcoal-1">
             <ellipse cx="300" cy="300" rx="275" ry="170" fill="none" stroke="rgba(36, 33, 42, 0.52)" stroke-width="1.2"
               transform="rotate(25 300 300)" />
+            <g transform="rotate(25 300 300)">
+              <circle class="orbit-dot-halo" cx="25" cy="300" r="5" fill="rgba(167, 139, 250, 0.22)" />
+              <circle class="orbit-dot" cx="25" cy="300" r="2.2" fill="#A78BFA" />
+            </g>
           </g>
           <!-- Orbit 3: Subtle Charcoal/Depth Ellipse (Continuous slow clockwise drift) -->
           <g class="orbit-group orbit-group--charcoal-2">
@@ -281,11 +288,37 @@
         </div>
       </div>
     </div>
-    <div class="scroll-indicator">
-      <div class="scroll-mouse">
-        <div class="scroll-wheel"></div>
+    <div class="hero-marquee" aria-label="Technologies I work with">
+      <div class="hero-marquee-viewport">
+        <div class="hero-marquee-track">
+          <div class="hero-marquee-list">
+            <span class="marquee-item"><i class="devicon-react-original" aria-hidden="true"></i><span>React</span></span>
+            <span class="marquee-item"><i class="devicon-nextjs-plain" aria-hidden="true"></i><span>Next.js</span></span>
+            <span class="marquee-item"><i class="devicon-typescript-plain" aria-hidden="true"></i><span>TypeScript</span></span>
+            <span class="marquee-item"><i class="devicon-javascript-plain" aria-hidden="true"></i><span>JavaScript</span></span>
+            <span class="marquee-item"><i class="devicon-tailwindcss-original" aria-hidden="true"></i><span>Tailwind CSS</span></span>
+            <span class="marquee-item"><i class="devicon-nodejs-plain" aria-hidden="true"></i><span>Node.js</span></span>
+            <span class="marquee-item"><i class="devicon-python-plain" aria-hidden="true"></i><span>Python</span></span>
+            <span class="marquee-item"><i class="devicon-cplusplus-plain" aria-hidden="true"></i><span>C++</span></span>
+            <span class="marquee-item"><i class="devicon-git-plain" aria-hidden="true"></i><span>Git</span></span>
+            <span class="marquee-item"><i class="devicon-mongodb-plain" aria-hidden="true"></i><span>MongoDB</span></span>
+            <span class="marquee-item"><i class="devicon-postgresql-plain" aria-hidden="true"></i><span>PostgreSQL</span></span>
+          </div>
+          <div class="hero-marquee-list" aria-hidden="true">
+            <span class="marquee-item"><i class="devicon-react-original"></i><span>React</span></span>
+            <span class="marquee-item"><i class="devicon-nextjs-plain"></i><span>Next.js</span></span>
+            <span class="marquee-item"><i class="devicon-typescript-plain"></i><span>TypeScript</span></span>
+            <span class="marquee-item"><i class="devicon-javascript-plain"></i><span>JavaScript</span></span>
+            <span class="marquee-item"><i class="devicon-tailwindcss-original"></i><span>Tailwind CSS</span></span>
+            <span class="marquee-item"><i class="devicon-nodejs-plain"></i><span>Node.js</span></span>
+            <span class="marquee-item"><i class="devicon-python-plain"></i><span>Python</span></span>
+            <span class="marquee-item"><i class="devicon-cplusplus-plain"></i><span>C++</span></span>
+            <span class="marquee-item"><i class="devicon-git-plain"></i><span>Git</span></span>
+            <span class="marquee-item"><i class="devicon-mongodb-plain"></i><span>MongoDB</span></span>
+            <span class="marquee-item"><i class="devicon-postgresql-plain"></i><span>PostgreSQL</span></span>
+          </div>
+        </div>
       </div>
-      <p>Scroll Down</p>
     </div>
   </section>
 
@@ -1292,44 +1325,14 @@
       <!-- Gradient divider -->
       <div class="footer-divider" aria-hidden="true"></div>
 
-      <!-- Footer top: tagline + socials -->
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="#hero" class="nav-logo footer-logo">
-            <span class="logo-bracket">&lt;</span>NT<span class="logo-bracket">/&gt;</span>
-          </a>
-          <p class="footer-tagline-text">Turning ideas into scalable digital products.</p>
-        </div>
-        <div class="footer-socials">
-          <a href="https://github.com/Nihal-Tomar" target="_blank" class="social-icon footer-social"
-            aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/nihal-singh-tomar-5385462ba" target="_blank"
-            class="social-icon footer-social" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://instagram.com/Nihal.tomarr" target="_blank" class="social-icon footer-social"
-            aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://x.com/Nihal_tomarr" target="_blank" class="social-icon footer-social" aria-label="Twitter"><i
-              class="fab fa-x-twitter"></i></a>
-          <a href="mailto:nihaltomar95@gmail.com" class="social-icon footer-social" aria-label="Email"><i
-              class="fas fa-envelope"></i></a>
-        </div>
+      <!-- Oversized Centered Name -->
+      <div class="footer-wordmark-wrap">
+        <p class="footer-wordmark">Nihal Singh Tomar</p>
       </div>
 
-      <!-- Footer nav links -->
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <!-- Minimal Copyright Line -->
       <div class="footer-bottom">
-        <p>
-          © 2026 <strong>Nihal Singh Tomar</strong>.
-          Designed &amp; Built with <span class="heart">♥</span> — All rights
-          reserved.
-        </p>
-        <p class="footer-trust">Built with performance &amp; scalability in mind.</p>
+        <p>© 2026 Nihal Singh Tomar · Full-Stack Developer</p>
       </div>
     </div>
   </footer>
