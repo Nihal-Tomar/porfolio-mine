@@ -8,10 +8,10 @@ export function initTyped() {
   if (!highlightEl) return;
 
   const items = [
-    "MERN Stack Developer",
     "Full Stack Developer",
-    "Frontend Developer",
-    "React Engineer",
+    "MERN Stack Developer",
+    "AI Engineer",
+    "Problem Solver",
   ];
 
   const TYPE_SPEED_MIN = 65;
