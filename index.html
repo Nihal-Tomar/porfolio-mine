@@ -25,7 +25,7 @@
   <!-- Mobile browser accent color -->
   <meta name="theme-color" content="#243B80" />
 
-  <title>My, Myself & I | Nihal</title>
+  <title>Me, Myself & I | Nihal</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/icons/favicon.png" />
@@ -422,35 +422,52 @@
       <div class="section-header" data-aos="fade-up">
         <span class="section-tag">Get To Know</span>
         <h2 class="section-title">
-          My, Myself & <span class="italic-emphasis">I</span>
+          My, Myself &amp; <span class="italic-emphasis">I</span>
         </h2>
       </div>
       <div class="about-grid">
-        <div class="about-image-col" data-aos="fade-right" data-aos-duration="900">
+        <!-- LEFT COLUMN: Cohesive Profile & Stats Card -->
+        <div class="about-profile-card bento-card" data-aos="fade-right" data-aos-duration="900">
           <div class="about-image-frame">
             <img src="assets/images/profile/ns2.png" alt="Nihal Singh Tomar" class="about-photo" loading="lazy" />
             <div class="about-image-overlay">
               <div class="tech-float">React · Node · Python</div>
             </div>
           </div>
-          <div class="about-stats">
-            <div class="stat-card glass-card">
-              <span class="stat-num" data-target="8">0</span><span class="stat-suffix">+</span>
+
+          <div class="about-profile-identity">
+            <h3 class="about-profile-name">Nihal Singh Tomar</h3>
+            <p class="about-profile-role">Full Stack Engineer &amp; CS Student</p>
+          </div>
+
+          <div class="about-stats-bar">
+            <div class="stat-item">
+              <div class="stat-value"><span class="stat-num" data-target="8">0</span><span class="stat-suffix">+</span></div>
               <span class="stat-label">Projects Done</span>
             </div>
-            <div class="stat-card glass-card">
-              <span class="stat-num" data-target="2">0</span><span class="stat-suffix">+</span>
+            <div class="stat-item">
+              <div class="stat-value"><span class="stat-num" data-target="2">0</span><span class="stat-suffix">+</span></div>
               <span class="stat-label">Years Exp.</span>
             </div>
-            <div class="stat-card glass-card">
-              <span class="stat-num" data-target="7">0</span><span class="stat-suffix">+</span>
-              <span class="stat-label">Technologies</span>
+            <div class="stat-item">
+              <div class="stat-value"><span class="stat-num" data-target="7">0</span><span class="stat-suffix">+</span></div>
+              <span class="stat-label">Tech Stack</span>
             </div>
           </div>
+
+          <div class="about-cta">
+            <a href="https://www.linkedin.com/in/nihal-singh-tomar-5385462ba" class="btn about-btn-resume" target="_blank"
+              rel="noopener noreferrer">
+              <i class="fas fa-download" aria-hidden="true"></i> My Resume
+            </a>
+            <a href="#contact" class="btn about-btn-talk">Let's Talk</a>
+          </div>
         </div>
+
+        <!-- RIGHT COLUMN: Bio Card + 2x2 Expertise Grid + Interactive Terminal -->
         <div class="about-content-col" data-aos="fade-left" data-aos-duration="900" data-aos-delay="100">
-          <!-- TOP AREA: Professional About Content -->
-          <div class="about-profile-content">
+          <!-- Top Card: Bio -->
+          <div class="about-bio-card bento-card">
             <h3 class="about-heading">
               Building Digital Experiences That
               <span class="italic-emphasis">Matter</span>
@@ -462,114 +479,85 @@
             <p class="about-desc">
               I work across the <strong>MERN stack</strong>, transforming ideas into responsive frontend experiences and
               robust backend solutions. My approach combines clean architecture, performance-focused development, and
-              thoughtful problem-solving to create software that is both functional and intuitive.
+              thoughtful problem-solving.
             </p>
+          </div>
 
-            <!-- Core Expertise -->
-            <div class="about-expertise-block">
-              <h4 class="expertise-heading">Core Expertise</h4>
-              <div class="about-highlights">
-                <div class="highlight-item">
-                  <i class="fas fa-check" aria-hidden="true"></i>
-                  <span>Full Stack Development with the MERN stack.</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fas fa-check" aria-hidden="true"></i>
-                  <span>Responsive frontend engineering and intuitive UI.</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fas fa-check" aria-hidden="true"></i>
-                  <span>RESTful APIs and backend development.</span>
-                </div>
-                <div class="highlight-item">
-                  <i class="fas fa-check" aria-hidden="true"></i>
-                  <span>Clean code, scalable architecture, and performance optimization.</span>
+          <!-- Middle Card: Core Expertise 2x2 Grid -->
+          <div class="about-expertise-card bento-card">
+            <div class="expertise-grid">
+              <div class="expertise-item">
+                <div class="expertise-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                <div class="expertise-text">
+                  <h4 class="expertise-title">Full Stack Development</h4>
+                  <p class="expertise-sub">MERN stack solutions</p>
                 </div>
               </div>
-            </div>
-
-            <!-- Technology Chips -->
-            <div class="about-tech-chips" aria-label="Core Technologies">
-              <span class="tech-chip">MERN Stack</span>
-              <span class="tech-chip">React.js</span>
-              <span class="tech-chip">Node.js</span>
-              <span class="tech-chip">Express.js</span>
-              <span class="tech-chip">MongoDB</span>
-              <span class="tech-chip">REST APIs</span>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="about-cta">
-              <a href="https://www.linkedin.com/in/nihal-singh-tomar-5385462ba" class="btn btn-primary" target="_blank"
-                rel="noopener noreferrer">
-                <i class="fas fa-download"></i> My Resume
-              </a>
-              <a href="#contact" class="btn btn-outline">Let's Talk</a>
+              <div class="expertise-item">
+                <div class="expertise-icon"><i class="fas fa-desktop" aria-hidden="true"></i></div>
+                <div class="expertise-text">
+                  <h4 class="expertise-title">Responsive Frontend</h4>
+                  <p class="expertise-sub">Intuitive, high-performance UI</p>
+                </div>
+              </div>
+              <div class="expertise-item">
+                <div class="expertise-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                <div class="expertise-text">
+                  <h4 class="expertise-title">RESTful APIs</h4>
+                  <p class="expertise-sub">Scalable backend architecture</p>
+                </div>
+              </div>
+              <div class="expertise-item">
+                <div class="expertise-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+                <div class="expertise-text">
+                  <h4 class="expertise-title">Clean Code &amp; Performance</h4>
+                  <p class="expertise-sub">Optimized, maintainable codebases</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- BOTTOM AREA: Developer Status Banner + Interactive Terminal -->
-          <div class="about-terminal-container">
-            <!-- Status Banner -->
-            <div class="developer-status-banner">
-              <div class="status-indicator-wrap">
-                <span class="status-pulse-dot" aria-hidden="true"></span>
-                <i class="fas fa-rocket status-icon" aria-hidden="true"></i>
+          <!-- Bottom Card: Interactive Terminal -->
+          <div class="interactive-terminal" id="interactiveTerminal" role="region"
+            aria-label="Interactive Developer Terminal">
+            <div class="terminal-titlebar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="term-dot dot-red"></span>
+                <span class="term-dot dot-yellow"></span>
+                <span class="term-dot dot-green"></span>
               </div>
-              <div class="status-banner-text">
-                <span class="status-banner-title">BUILDING THE FUTURE, ONE PROJECT AT A TIME</span>
-                <p class="status-banner-desc">Focused on scalable applications, clean architecture, and meaningful
-                  digital experiences.</p>
+              <div class="terminal-title">
+                <i class="fas fa-terminal term-icon" aria-hidden="true"></i>
+                <span>&gt;_ nihal@portfolio:~</span>
               </div>
-            </div>
-
-            <!-- Interactive Terminal Component -->
-            <div class="interactive-terminal" id="interactiveTerminal" role="region"
-              aria-label="Interactive Developer Terminal">
-              <div class="terminal-titlebar">
-                <div class="terminal-dots" aria-hidden="true">
-                  <span class="term-dot dot-red"></span>
-                  <span class="term-dot dot-yellow"></span>
-                  <span class="term-dot dot-green"></span>
-                </div>
-                <div class="terminal-title">
-                  <i class="fas fa-terminal term-icon" aria-hidden="true"></i>
-                  <span>nihal@portfolio:~</span>
-                </div>
-                <div class="terminal-actions">
-                  <button type="button" class="term-action-btn" id="termClearBtn" title="Clear terminal"
-                    aria-label="Clear terminal output">
-                    <i class="fas fa-eraser"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Terminal Output Area -->
-              <div class="terminal-body" id="terminalBody" tabindex="0" role="log" aria-live="polite">
-                <div class="terminal-output" id="terminalOutput"></div>
-                <div class="terminal-input-row">
-                  <span class="terminal-prompt" id="terminalPrompt">nihal@portfolio:~$</span>
-                  <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" autocorrect="off"
-                    autocapitalize="off" spellcheck="false" aria-label="Terminal command prompt" />
-                  <span class="terminal-cursor" aria-hidden="true"></span>
-                </div>
+              <div class="terminal-actions">
+                <button type="button" class="term-action-btn" id="termClearBtn" title="Clear terminal"
+                  aria-label="Clear terminal output">
+                  <i class="fas fa-eraser"></i>
+                </button>
               </div>
             </div>
 
-            <!-- Quick-Command Chips -->
+            <!-- Terminal Output Area -->
+            <div class="terminal-body" id="terminalBody" tabindex="0" role="log" aria-live="polite">
+              <div class="terminal-output" id="terminalOutput"></div>
+              <div class="terminal-input-row">
+                <span class="terminal-prompt" id="terminalPrompt">nihal@portfolio:~$</span>
+                <input type="text" class="terminal-input" id="terminalInput" autocomplete="off" autocorrect="off"
+                  autocapitalize="off" spellcheck="false" aria-label="Terminal command prompt" />
+                <span class="terminal-cursor" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <!-- Bottom Quick-Command Chip Row -->
             <div class="terminal-quick-chips" aria-label="Terminal command shortcuts">
-              <span class="quick-chips-label">Quick Commands:</span>
-              <div class="quick-chips-group">
-                <button type="button" class="cmd-chip" data-cmd="help">help</button>
-                <button type="button" class="cmd-chip" data-cmd="about">about</button>
-                <button type="button" class="cmd-chip" data-cmd="skills">skills</button>
-                <button type="button" class="cmd-chip" data-cmd="projects">projects</button>
-                <button type="button" class="cmd-chip" data-cmd="stack">stack</button>
-                <button type="button" class="cmd-chip" data-cmd="game">game</button>
-                <button type="button" class="cmd-chip chip-game" data-cmd="guess">guess</button>
-                <button type="button" class="cmd-chip chip-game" data-cmd="rps">rps</button>
-                <button type="button" class="cmd-chip chip-clear" data-cmd="clear">clear</button>
-              </div>
+              <button type="button" class="cmd-chip" data-cmd="help">help</button>
+              <button type="button" class="cmd-chip" data-cmd="about">about</button>
+              <button type="button" class="cmd-chip" data-cmd="skills">skills</button>
+              <button type="button" class="cmd-chip" data-cmd="projects">projects</button>
+              <button type="button" class="cmd-chip" data-cmd="stack">stack</button>
+              <button type="button" class="cmd-chip" data-cmd="game">game</button>
+              <button type="button" class="cmd-chip chip-clear" data-cmd="clear">clear</button>
             </div>
           </div>
         </div>
